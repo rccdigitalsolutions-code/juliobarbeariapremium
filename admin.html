@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Administrativo | Julio Barbearia Premium</title>
+  <link rel="icon" type="image/png" href="assets/images/logo/Logo_Julio_Barbearia_Premium.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<!-- ================= SVG SPRITE ================= -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-crown" viewBox="0 0 24 24"><path fill="currentColor" d="M3 7l4 4 5-6 5 6 4-4-2 12H5L3 7zm0 14h18v2H3v-2z"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><path fill="currentColor" d="M9.6 4.6a3 3 0 1 0-1.4 4.6l2.5 2.5-2.5 2.5A3 3 0 1 0 9.6 18.8L14 14.4l4.6 4.6a1 1 0 0 0 1.4-1.4L15.4 13 19.8 8.6a1 1 0 0 0-1.4-1.4L14 11.6 9.6 7.2A3 3 0 0 0 9.6 4.6zm0 12a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm0-10a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 17.3l-6.2 3.7 1.7-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.5 4.8 1.7 7z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm4.6 12.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6V6h-2v7.4l5.2 3 1-1.7-4.2-2.1z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.2 1l-2.3 2.2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.2 14h9.5a2 2 0 0 0 1.9-1.4l2.3-7H6.2l-.5-2H1v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 18h12v-2H7.4l1.1-2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.8 5.7L19.5 9l-4.4 3.3L16.5 18 12 14.7 7.5 18l1.4-5.7L4.5 9l5.7-1.3L12 2z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="currentColor" d="M18.3 5.7a1 1 0 0 0-1.4 0L12 10.6 7.1 5.7a1 1 0 0 0-1.4 1.4L10.6 12l-4.9 4.9a1 1 0 1 0 1.4 1.4L12 13.4l4.9 4.9a1 1 0 0 0 1.4-1.4L13.4 12l4.9-4.9a1 1 0 0 0 0-1.4z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path fill="currentColor" d="M21 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 12H3V7h18v10zm-5-6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15l3.5-4.5 2.5 3 2-2.5L18 15H6z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="currentColor" d="M6 7h12l-1 14H7L6 7zm3-4h6l1 2h4v2H4V5h4l1-2z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path fill="currentColor" d="M3 17.2V21h3.8L17.9 9.9l-3.8-3.8L3 17.2zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8L20.7 7z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V7a3 3 0 0 1 3-3z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="currentColor" d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12l7-7z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="currentColor" d="M12 19l-7-7 1.4-1.4L11 15.2V4h2v11.2l4.6-4.6L19 12l-7 7z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path fill="currentColor" d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5V3zm6.6 4.6L15.2 9l1.6 1.6H10v2h6.8L15.2 14.2l1.4 1.4L21 11l-4.4-4.6z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="currentColor" d="M5 20h14v-2H5v2zM12 2l-5 5h3v6h4V7h3l-5-5z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path fill="currentColor" d="M5 20h14v-2H5v2zM12 6l5 5h-3v6h-4v-6H7l5-5z"/></symbol>
+</svg>
+
+<!-- ================= LOGIN ================= -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <img src="assets/images/logo/Logo_Julio_Barbearia_Premium_Transp.png" alt="Julio Barbearia Premium">
+    <h1>PAINEL ADMINISTRATIVO</h1>
+    <p class="sub">Julio Barbearia Premium</p>
+    <form class="form" id="loginForm">
+      <label class="field"><span>Usuário</span><input type="text" name="user" autocomplete="username" required placeholder="Usuário"></label>
+      <label class="field"><span>Senha</span><input type="password" name="password" autocomplete="current-password" required placeholder="Senha"></label>
+      <button type="submit" class="btn btn-gold btn-block"><svg><use href="#i-lock"></use></svg> ACESSAR PAINEL</button>
+      <p class="muted" id="loginError" style="color:#E08A80;min-height:1.2em"></p>
+    </form>
+    <p class="login-note">Acesso restrito à administração da barbearia. Este painel protege apenas o conteúdo do site neste navegador — não é um sistema de autenticação seguro para dados confidenciais.</p>
+  </div>
+</div>
+
+<!-- ================= SHELL ================= -->
+<div class="admin-shell" id="adminShell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="assets/images/logo/Logo_Julio_Barbearia_Premium_Transp.png" alt="Logo">
+      <div>
+        <strong>JULIO BARBEARIA</strong>
+        <span>Premium · Admin</span>
+      </div>
+    </div>
+    <nav class="side-nav" aria-label="Navegação do painel">
+      <div class="group">Visão geral</div>
+      <button class="side-link active" data-view="dashboard"><svg><use href="#i-crown"></use></svg> Dashboard</button>
+      <button class="side-link" data-view="orders"><svg><use href="#i-calendar"></use></svg> Pedidos</button>
+      <div class="group">Conteúdo do site</div>
+      <button class="side-link" data-view="banners"><svg><use href="#i-sparkle"></use></svg> Banners</button>
+      <button class="side-link" data-view="images"><svg><use href="#i-image"></use></svg> Imagens</button>
+      <button class="side-link" data-view="services"><svg><use href="#i-scissors"></use></svg> Serviços</button>
+      <button class="side-link" data-view="products"><svg><use href="#i-cart"></use></svg> Produtos</button>
+      <button class="side-link" data-view="gallery"><svg><use href="#i-star"></use></svg> Galeria</button>
+      <button class="side-link" data-view="reviews"><svg><use href="#i-star"></use></svg> Avaliações</button>
+      <div class="group">Sistema</div>
+      <button class="side-link" data-view="settings"><svg><use href="#i-user"></use></svg> Configurações</button>
+      <button class="side-link" data-view="backup"><svg><use href="#i-lock"></use></svg> Backup e Restauração</button>
+      <button class="side-link" id="logoutBtn"><svg><use href="#i-logout"></use></svg> Sair</button>
+    </nav>
+    <div class="sidebar-foot">Versão 1.0 · Dados salvos neste navegador (IndexedDB)</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:.9rem">
+        <button class="btn btn-ghost btn-sm menu-toggle" id="menuToggle"><svg><use href="#i-menu"></use></svg> Menu</button>
+        <div>
+          <span class="crumb" id="crumb">Painel</span>
+          <h1 id="viewTitle">Dashboard</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-outline btn-sm" href="index.html" target="_blank" rel="noopener">Ver site</a>
+        <button class="btn btn-gold btn-sm" id="quickBackup"><svg><use href="#i-download"></use></svg> Backup</button>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+
+      <!-- ---------- DASHBOARD ---------- -->
+      <section class="view" data-view="dashboard">
+        <div class="stats" id="statsBox"></div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>ATALHOS</h2><p>Acesse rapidamente as áreas de gestão.</p></div></div>
+          <div class="shortcuts" id="shortcutsBox"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>ÚLTIMOS PEDIDOS</h2><p>Pedidos registrados neste navegador.</p></div>
+            <div class="actions"><button class="btn btn-outline btn-sm" data-goto="orders">Ver todos</button></div>
+          </div>
+          <div id="dashboardOrders"></div>
+        </div>
+
+        <div class="info-box">
+          <strong>Atenção:</strong> as alterações feitas aqui ficam salvas no armazenamento local deste navegador (IndexedDB) e valem apenas para este dispositivo.
+          Para levar as alterações para outro computador ou hospedagem, use <strong>Backup e Restauração</strong> para exportar um arquivo <strong>.JSON</strong> e importá-lo no destino.
+        </div>
+      </section>
+
+      <!-- ---------- PEDIDOS ---------- -->
+      <section class="view" data-view="orders" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>PEDIDOS REGISTRADOS</h2><p>Histórico de pedidos gerados pelo site neste navegador.</p></div>
+            <div class="actions"><button class="btn btn-ghost btn-sm" id="clearOrdersBtn"><svg><use href="#i-trash"></use></svg> Limpar histórico</button></div>
+          </div>
+          <div id="ordersList"></div>
+        </div>
+      </section>
+
+      <!-- ---------- BANNERS ---------- -->
+      <section class="view" data-view="banners" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>BANNERS / HERO</h2><p>Imagens e textos da seção inicial do site.</p></div>
+            <div class="actions"><button class="btn btn-gold btn-sm" id="newBannerBtn"><svg><use href="#i-plus"></use></svg> Novo banner</button></div>
+          </div>
+          <div id="bannersList"></div>
+        </div>
+      </section>
+
+      <!-- ---------- IMAGENS ---------- -->
+      <section class="view" data-view="images" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>BIBLIOTECA DE IMAGENS</h2><p>Envie imagens por upload ou adicione por URL. Elas poderão ser usadas em banners, serviços, produtos e galeria.</p></div>
+          </div>
+          <div class="image-picker" data-picker="media"></div>
+          <div class="form-grid" style="margin-top:1rem">
+            <label class="field"><span>Legenda / nome da imagem</span><input type="text" id="mediaCaption" placeholder="Ex.: Fachada da barbearia"></label>
+            <div class="field" style="justify-content:flex-end">
+              <button class="btn btn-gold" id="addMediaBtn"><svg><use href="#i-plus"></use></svg> Adicionar à biblioteca</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>IMAGENS CADASTRADAS</h2><p id="mediaCount">0 imagem(ns)</p></div></div>
+          <div class="media-grid" id="mediaGrid"></div>
+        </div>
+      </section>
+
+      <!-- ---------- SERVIÇOS ---------- -->
+      <section class="view" data-view="services" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>SERVIÇOS</h2><p>Cadastre nome, descrição, preço, duração, categoria e imagem. Preços só são exibidos quando cadastrados.</p></div>
+            <div class="actions"><button class="btn btn-gold btn-sm" id="newServiceBtn"><svg><use href="#i-plus"></use></svg> Novo serviço</button></div>
+          </div>
+          <div id="servicesList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>PROFISSIONAIS</h2><p>Profissionais disponíveis no agendamento (opcional).</p></div>
+          </div>
+          <div class="form-grid">
+            <label class="field"><span>Nome do profissional</span><input type="text" id="proName" placeholder="Nome"></label>
+            <div class="field" style="justify-content:flex-end"><button class="btn btn-outline" id="addProBtn"><svg><use href="#i-plus"></use></svg> Adicionar</button></div>
+          </div>
+          <div id="proList" style="margin-top:1rem"></div>
+        </div>
+      </section>
+
+      <!-- ---------- PRODUTOS ---------- -->
+      <section class="view" data-view="products" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>PRODUTOS</h2><p>Catálogo da loja. Não cadastre produtos que não sejam comercializados pela empresa.</p></div>
+            <div class="actions"><button class="btn btn-gold btn-sm" id="newProductBtn"><svg><use href="#i-plus"></use></svg> Novo produto</button></div>
+          </div>
+          <div id="productsList"></div>
+        </div>
+      </section>
+
+      <!-- ---------- GALERIA ---------- -->
+      <section class="view" data-view="gallery" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>GALERIA DO ESTABELECIMENTO</h2><p>“Nosso espaço”. Adicione fotos reais da barbearia por upload ou URL, com legenda e ordem.</p></div>
+            <div class="actions"><button class="btn btn-gold btn-sm" id="newGalleryBtn"><svg><use href="#i-plus"></use></svg> Adicionar foto</button></div>
+          </div>
+          <div id="galleryList"></div>
+        </div>
+      </section>
+
+      <!-- ---------- AVALIAÇÕES ---------- -->
+      <section class="view" data-view="reviews" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>AVALIAÇÕES DE CLIENTES</h2><p>Cadastre apenas avaliações reais e verificadas, respeitando os direitos de uso de nomes, textos e fotografias.</p></div>
+            <div class="actions"><button class="btn btn-gold btn-sm" id="newReviewBtn"><svg><use href="#i-plus"></use></svg> Nova avaliação</button></div>
+          </div>
+          <div class="info-box" style="margin-bottom:1.2rem">Não crie avaliações fictícias. Utilize o perfil oficial do Google (<strong>maps.app.goo.gl/uqeH1EfjWpZbacx27</strong>) como referência e só publique conteúdo com autorização.</div>
+          <div id="reviewsList"></div>
+        </div>
+      </section>
+
+      <!-- ---------- CONFIGURAÇÕES ---------- -->
+      <section class="view" data-view="settings" hidden>
+        <form id="settingsForm">
+          <div class="panel">
+            <div class="panel-head"><div><h2>DADOS DA EMPRESA</h2><p>Informações exibidas no site, no rodapé e nos comprovantes.</p></div></div>
+            <div class="form-grid">
+              <label class="field"><span>Nome da empresa</span><input type="text" name="companyName"></label>
+              <label class="field"><span>Nome curto (cabeçalho)</span><input type="text" name="shortName"></label>
+              <label class="field"><span>Telefone</span><input type="text" name="phone" placeholder="(14) 99999-9999"></label>
+              <label class="field"><span>WhatsApp</span><input type="text" name="whatsapp" placeholder="(14) 99999-9999"></label>
+              <label class="field field-full"><span>Endereço completo</span><input type="text" name="address"><span class="hint">Endereço oficial: R. João Passos, 79 - Centro, Botucatu - SP, 18600-040</span></label>
+              <label class="field field-full"><span>Horários de funcionamento</span><input type="text" name="hours" placeholder="Ex.: Seg a Sex: 09h às 19h"></label>
+              <label class="field"><span>Instagram (URL)</span><input type="url" name="instagram"></label>
+              <label class="field"><span>Facebook (URL)</span><input type="url" name="facebook"></label>
+              <label class="field"><span>Google Maps (link curto)</span><input type="url" name="mapsLink"></label>
+              <label class="field"><span>Nota no Google (ex.: 4.9)</span><input type="text" name="googleRating" placeholder="Deixe vazio se não verificado"></label>
+              <label class="field"><span>Total de avaliações</span><input type="text" name="googleReviewCount" placeholder="Ex.: 120"></label>
+              <label class="field"><span>Google Maps (iframe embed)</span><input type="url" name="mapsEmbed"></label>
+            </div>
+            <div style="margin-top:1.1rem">
+              <div class="field"><span>Logotipo (URL ou upload)</span></div>
+              <div class="image-picker" data-picker="logo"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>PAGAMENTO PIX</h2><p>Instruções exibidas no checkout para clientes que pagam via PIX.</p></div></div>
+            <div class="form-grid">
+              <label class="field"><span>Titular da chave PIX</span><input type="text" name="pixHolder"></label>
+              <label class="field"><span>Chave PIX</span><input type="text" name="pixKey"></label>
+              <label class="field field-full"><span>Instruções de pagamento</span><textarea name="pixInstructions" rows="3" placeholder="Chave, titular e como comprovar o pagamento."></textarea></label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>TEXTOS DO SITE</h2><p>Conteúdo institucional, títulos de seção e mensagens.</p></div></div>
+            <div class="form-grid">
+              <label class="field field-full"><span>Título “Sobre nós”</span><input type="text" name="aboutTitle"></label>
+              <label class="field field-full"><span>Texto institucional — parágrafo 1</span><textarea name="aboutP1" rows="2"></textarea></label>
+              <label class="field field-full"><span>Texto institucional — parágrafo 2</span><textarea name="aboutP2" rows="2"></textarea></label>
+              <label class="field field-full"><span>Texto institucional — parágrafo 3</span><textarea name="aboutP3" rows="2"></textarea></label>
+              <label class="field field-full"><span>Título da galeria</span><input type="text" name="galleryTitle"></label>
+              <label class="field field-full"><span>Título das avaliações</span><input type="text" name="reviewsTitle"></label>
+              <label class="field"><span>Título da chamada de agendamento</span><input type="text" name="ctaTitle"></label>
+              <label class="field"><span>Texto da chamada</span><input type="text" name="ctaText"></label>
+              <label class="field field-full"><span>Texto do rodapé</span><textarea name="footerAbout" rows="2"></textarea></label>
+              <label class="field"><span>Mensagem final do comprovante</span><input type="text" name="receiptFooter"></label>
+            </div>
+            <div style="margin-top:1.1rem">
+              <div class="field"><span>Imagem da seção “Sobre nós”</span></div>
+              <div class="image-picker" data-picker="about"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>DIFERENCIAIS</h2><p>Faixa com quatro diferenciais exibida no site.</p></div></div>
+            <div class="form-grid" id="diffFields"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>CREDENCIAIS DO PAINEL</h2><p>Altere o usuário e a senha de acesso ao administrativo.</p></div></div>
+            <div class="form-grid">
+              <label class="field"><span>Usuário</span><input type="text" name="adminUser" autocomplete="off"></label>
+              <label class="field"><span>Senha</span><input type="text" name="adminPassword" autocomplete="off"></label>
+            </div>
+          </div>
+
+          <div class="panel" style="display:flex;gap:.8rem;flex-wrap:wrap">
+            <button type="submit" class="btn btn-gold"><svg><use href="#i-check"></use></svg> SALVAR CONFIGURAÇÕES</button>
+            <button type="button" class="btn btn-ghost" id="resetSettingsBtn">Restaurar padrões</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ---------- BACKUP ---------- -->
+      <section class="view" data-view="backup" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>BACKUP E RESTAURAÇÃO DO SITE</h2><p>Exporte todos os dados administrativos em um arquivo .JSON e importe em outra instalação do site.</p></div>
+          </div>
+
+          <div class="shortcuts" style="margin-bottom:1.4rem">
+            <button class="shortcut" id="exportBackupBtn"><svg><use href="#i-download"></use></svg> Exportar backup completo (.JSON)</button>
+            <button class="shortcut" id="importBackupBtn"><svg><use href="#i-upload"></use></svg> Importar backup (.JSON)</button>
+            <input type="file" id="importBackupFile" accept="application/json,.json" class="hidden">
+          </div>
+
+          <div class="form-grid">
+            <label class="check-row"><input type="checkbox" id="preserveCurrent" checked> Preservar o estado atual antes de substituir os dados (baixa automaticamente uma cópia .JSON do estado atual)</label>
+          </div>
+
+          <div class="info-box" style="margin-top:1.2rem">
+            <strong>O que o backup inclui:</strong> dados institucionais, credenciais administrativas, banners, imagens (upload em Base64 e URLs preservadas), serviços, produtos, categorias, avaliações, galeria, configurações de contato e de pagamento.
+          </div>
+
+          <div class="divider-title"><h3>VALIDAÇÃO E VISUALIZAÇÃO</h3></div>
+          <div class="form">
+            <label class="field"><span>Conteúdo do backup (JSON)</span>
+              <textarea class="code" id="backupJson" placeholder='Clique em “Exportar” para gerar o conteúdo ou “Importar” para carregar um arquivo.'></textarea>
+            </label>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <button class="btn btn-outline" id="validateJsonBtn">Validar conteúdo</button>
+              <button class="btn btn-outline" id="applyJsonBtn">Aplicar conteúdo ao site</button>
+              <button class="btn btn-ghost" id="clearJsonBtn">Limpar</button>
+            </div>
+            <p class="muted" id="backupStatus">Nenhum backup carregado.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAIS ================= -->
+<div class="modal" id="bannerModal" hidden>
+  <div class="modal-box wide">
+    <button class="modal-close" data-close aria-label="Fechar"><svg><use href="#i-close"></use></svg></button>
+    <h3 id="bannerModalTitle">NOVO BANNER</h3>
+    <p class="sub">Configure o conteúdo da seção principal do site.</p>
+    <form class="form" id="bannerForm">
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field"><span>Marca / linha superior</span><input type="text" name="brand" placeholder="JULIO BARBEARIA PREMIUM"></label>
+        <label class="field"><span>Ordem de exibição</span><input type="number" name="order" value="0"></label>
+        <label class="field field-full"><span>Título (use \\n para quebra de linha)</span><textarea name="title" rows="2"></textarea></label>
+        <label class="field field-full"><span>Texto de apoio</span><input type="text" name="text"></label>
+        <label class="field"><span>Botão 1 — texto</span><input type="text" name="btn1Label"></label>
+        <label class="field"><span>Botão 1 — link (#secao, https://... ou schedule)</span><input type="text" name="btn1Link"></label>
+        <label class="field"><span>Botão 2 — texto</span><input type="text" name="btn2Label"></label>
+        <label class="field"><span>Botão 2 — link</span><input type="text" name="btn2Link"></label>
+        <label class="field"><span>Selo — título</span><input type="text" name="badgeTitle"></label>
+        <label class="field"><span>Selo — subtítulo</span><input type="text" name="badgeText"></label>
+        <label class="check-row field-full"><input type="checkbox" name="active" checked> Banner ativo</label>
+      </div>
+      <div class="field"><span>Imagem do banner</span></div>
+      <div class="image-picker" data-picker="banner"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-gold"><svg><use href="#i-check"></use></svg> Salvar banner</button>
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="serviceModal" hidden>
+  <div class="modal-box wide">
+    <button class="modal-close" data-close aria-label="Fechar"><svg><use href="#i-close"></use></svg></button>
+    <h3 id="serviceModalTitle">NOVO SERVIÇO</h3>
+    <p class="sub">Deixe o preço vazio para exibir “Consulte o valor” no site.</p>
+    <form class="form" id="serviceForm">
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field"><span>Nome *</span><input type="text" name="name" required></label>
+        <label class="field"><span>Categoria</span><input type="text" name="category" placeholder="Cabelo, Barba..."></label>
+        <label class="field"><span>Preço (R$) — vazio = consulte</span><input type="number" name="price" min="0" step="0.01" placeholder="0.00"></label>
+        <label class="field"><span>Preço promocional (opcional)</span><input type="number" name="promoPrice" min="0" step="0.01" placeholder="0.00"></label>
+        <label class="field"><span>Duração estimada</span><input type="text" name="duration" placeholder="Ex.: 45 min"></label>
+        <label class="field"><span>Ícone</span>
+          <select name="icon">
+            <option value="scissors">Tesoura</option>
+            <option value="razor">Navalha</option>
+            <option value="beard">Barba</option>
+            <option value="drop">Gotas</option>
+            <option value="sparkle">Brilho</option>
+            <option value="chair">Cadeira</option>
+            <option value="crown">Coroa</option>
+          </select>
+        </label>
+        <label class="field"><span>Ordem</span><input type="number" name="order" value="0"></label>
+        <label class="check-row"><input type="checkbox" name="active" checked> Serviço ativo</label>
+        <label class="field field-full"><span>Descrição</span><textarea name="description" rows="3"></textarea></label>
+      </div>
+      <div class="field"><span>Imagem do serviço</span></div>
+      <div class="image-picker" data-picker="service"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-gold"><svg><use href="#i-check"></use></svg> Salvar serviço</button>
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="productModal" hidden>
+  <div class="modal-box wide">
+    <button class="modal-close" data-close aria-label="Fechar"><svg><use href="#i-close"></use></svg></button>
+    <h3 id="productModalTitle">NOVO PRODUTO</h3>
+    <p class="sub">Cadastre apenas produtos realmente comercializados pela barbearia.</p>
+    <form class="form" id="productForm">
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field"><span>Nome *</span><input type="text" name="name" required></label>
+        <label class="field"><span>Categoria</span>
+          <input type="text" name="category" id="productCategory" list="categoryList" placeholder="Selecione ou digite">
+          <datalist id="categoryList"></datalist>
+        </label>
+        <label class="field"><span>Preço (R$) *</span><input type="number" name="price" min="0" step="0.01" required></label>
+        <label class="field"><span>Preço promocional (opcional)</span><input type="number" name="promoPrice" min="0" step="0.01"></label>
+        <label class="field"><span>Estoque (vazio = não informado)</span><input type="number" name="stock" min="0" step="1"></label>
+        <label class="field"><span>Ordem</span><input type="number" name="order" value="0"></label>
+        <label class="check-row"><input type="checkbox" name="available" checked> Disponível para venda</label>
+        <label class="check-row"><input type="checkbox" name="featured"> Destaque na página inicial</label>
+        <label class="check-row"><input type="checkbox" name="active" checked> Produto ativo</label>
+        <label class="field field-full"><span>Descrição</span><textarea name="description" rows="3"></textarea></label>
+      </div>
+      <div class="field"><span>Imagem do produto</span></div>
+      <div class="image-picker" data-picker="product"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-gold"><svg><use href="#i-check"></use></svg> Salvar produto</button>
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="galleryModal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" data-close aria-label="Fechar"><svg><use href="#i-close"></use></svg></button>
+    <h3 id="galleryModalTitle">ADICIONAR FOTO</h3>
+    <p class="sub">Fotografias reais do estabelecimento. Marque “demonstrativa” apenas para imagens provisórias.</p>
+    <form class="form" id="galleryForm">
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field field-full"><span>Legenda *</span><input type="text" name="caption" required placeholder="Ex.: Área de atendimento"></label>
+        <label class="field"><span>Ordem</span><input type="number" name="order" value="0"></label>
+        <label class="check-row"><input type="checkbox" name="demo"> Imagem demonstrativa</label>
+      </div>
+      <div class="field"><span>Fotografia *</span></div>
+      <div class="image-picker" data-picker="gallery"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-gold"><svg><use href="#i-check"></use></svg> Salvar foto</button>
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="reviewModal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" data-close aria-label="Fechar"><svg><use href="#i-close"></use></svg></button>
+    <h3 id="reviewModalTitle">NOVA AVALIAÇÃO</h3>
+    <p class="sub">Publique apenas avaliações reais e autorizadas.</p>
+    <form class="form" id="reviewForm">
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field"><span>Nome do cliente *</span><input type="text" name="name" required></label>
+        <label class="field"><span>Data</span><input type="date" name="date"></label>
+        <label class="field"><span>Nota (estrelas)</span>
+          <select name="rating">
+            <option value="5">5 estrelas</option>
+            <option value="4">4 estrelas</option>
+            <option value="3">3 estrelas</option>
+            <option value="2">2 estrelas</option>
+            <option value="1">1 estrela</option>
+          </select>
+        </label>
+        <label class="check-row"><input type="checkbox" name="visible" checked> Exibir no site</label>
+        <label class="field field-full"><span>Comentário *</span><textarea name="comment" rows="4" required></textarea></label>
+      </div>
+      <div class="field"><span>Foto autorizada do cliente (opcional)</span></div>
+      <div class="image-picker" data-picker="review"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-gold"><svg><use href="#i-check"></use></svg> Salvar avaliação</button>
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="mediaModal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" data-close aria-label="Fechar"><svg><use href="#i-close"></use></svg></button>
+    <h3>EDITAR IMAGEM</h3>
+    <p class="sub">Alterar legenda ou substituir a imagem.</p>
+    <form class="form" id="mediaForm">
+      <input type="hidden" name="id">
+      <label class="field"><span>Legenda</span><input type="text" name="caption"></label>
+      <div class="image-picker" data-picker="mediaEdit"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-gold"><svg><use href="#i-check"></use></svg> Salvar</button>
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" data-close aria-label="Fechar"><svg><use href="#i-close"></use></svg></button>
+    <h3 id="confirmTitle">CONFIRMAR</h3>
+    <p class="sub" id="confirmText">Tem certeza?</p>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="confirmYes">Sim, continuar</button>
+      <button class="btn btn-ghost" data-close>Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="assets/js/database.js"></script>
+<script src="assets/js/whatsapp.js"></script>
+<script src="assets/js/backup.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
