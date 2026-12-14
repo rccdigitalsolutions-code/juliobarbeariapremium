@@ -525,7 +525,13 @@
 </div>
 
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  window.supabaseClient = window.supabase.createClient(
+    'https://ndsudpcxyrgcxjijbbek.supabase.co',
+    'sb_publishable__qzFh7AXKYHw4-PYtiq7rA_77x5SJdd'
+  );
+</script>
 <script src="assets/js/database.js"></script>
 <script src="assets/js/whatsapp.js"></script>
 <script src="assets/js/backup.js"></script>
