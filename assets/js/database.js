@@ -1,8 +1,7 @@
 /* ============================================================
    JULIO BARBEARIA PREMIUM — database.js
-   Persistência local: IndexedDB (estado + pedidos) + localStorage
-   (carrinho e sessão administrativa). Sem servidor, sem banco
-   de dados externo.
+   Persistência híbrida: Supabase (nuvem) + IndexedDB (cache local)
+   + localStorage (carrinho e sessão administrativa).
    ============================================================ */
 
 const AppDB = (function () {
@@ -15,6 +14,10 @@ const AppDB = (function () {
   const STATE_KEY = 'app';
   const LS_CART = 'jbp_cart';
   const LS_SESSION = 'jbp_admin_session';
+
+  const SUPABASE_TABLE = 'site_conteudo';
+  const SUPABASE_ROW_ID = 1;
+  const SUPABASE_BUCKET = 'imagens';
 
   const ADDRESS_OFFICIAL = 'R. João Passos, 79 - Centro, Botucatu - SP, 18600-040';
 
@@ -96,8 +99,7 @@ const AppDB = (function () {
     categories: ['Pomadas modeladoras', 'Shampoos', 'Condicionadores', 'Óleos para barba', 'Produtos para finalização', 'Kits masculinos', 'Acessórios'],
     media: [],
     gallery: [],
-    reviews: [],
-    media: []
+    reviews: []
   };
 
   /* ---------------- IndexedDB ---------------- */
@@ -129,6 +131,75 @@ const AppDB = (function () {
     });
   }
 
+  /* ---------------- Supabase Helpers ---------------- */
+  function getSupabase() {
+    return window.supabaseClient || null;
+  }
+
+  async function loadFromCloud() {
+    const sb = getSupabase();
+    if (!sb) return null;
+    try {
+      const { data, error } = await sb
+        .from(SUPABASE_TABLE)
+        .select('dados')
+        .eq('id', SUPABASE_ROW_ID)
+        .maybeSingle();
+
+      if (error) {
+        console.warn('Aviso ao ler Supabase:', error.message);
+        return null;
+      }
+      return data && data.dados ? data.dados : null;
+    } catch (e) {
+      console.warn('Falha de conexão com Supabase:', e);
+      return null;
+    }
+  }
+
+  async function saveToCloud(stateObj) {
+    const sb = getSupabase();
+    if (!sb) return false;
+    try {
+      const { error } = await sb
+        .from(SUPABASE_TABLE)
+        .upsert({
+          id: SUPABASE_ROW_ID,
+          dados: stateObj,
+          atualizado_em: new Date().toISOString()
+        });
+
+      if (error) {
+        console.error('Erro ao salvar no Supabase:', error.message);
+        alert('Atenção: as alterações foram salvas localmente, mas falharam ao sincronizar com a nuvem: ' + error.message);
+        return false;
+      }
+      return true;
+    } catch (e) {
+      console.error('Erro de rede ao salvar no Supabase:', e);
+      return false;
+    }
+  }
+
+  async function uploadImage(file) {
+    const sb = getSupabase();
+    if (!sb) throw new Error('Cliente Supabase não inicializado.');
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = `${Date.now()}-${safeName}`;
+
+    const { error } = await sb.storage
+      .from(SUPABASE_BUCKET)
+      .upload(path, file, { cacheControl: '3600', upsert: false });
+
+    if (error) throw error;
+
+    const { data } = sb.storage
+      .from(SUPABASE_BUCKET)
+      .getPublicUrl(path);
+
+    return data.publicUrl;
+  }
+
   /* ---------------- Estado ---------------- */
   let _state = null;
 
@@ -147,22 +218,43 @@ const AppDB = (function () {
     return saved === undefined || saved === null ? def : saved;
   }
 
-  async function load() {
-    await open();
-    let saved = null;
+  async function saveLocalCache() {
+    if (!_state) return;
     try {
-      const os = _db.transaction(STORE_STATE, 'readonly').objectStore(STORE_STATE);
-      saved = await reqToPromise(os.get(STATE_KEY));
-    } catch (e) { saved = null; }
+      await open();
+      const os = _db.transaction(STORE_STATE, 'readwrite').objectStore(STORE_STATE);
+      await reqToPromise(os.put(_state, STATE_KEY));
+    } catch (e) {
+      console.warn('Cache local indisponível:', e);
+    }
+  }
+
+  async function load() {
+    // 1. Tenta carregar primeiro da nuvem (Supabase)
+    let saved = await loadFromCloud();
+
+    // 2. Se não houver nada na nuvem ainda, busca no cache local (IndexedDB)
+    if (!saved) {
+      try {
+        await open();
+        const os = _db.transaction(STORE_STATE, 'readonly').objectStore(STORE_STATE);
+        saved = await reqToPromise(os.get(STATE_KEY));
+      } catch (e) {
+        saved = null;
+      }
+    }
+
     _state = saved ? mergeDefaults(DEFAULT_STATE, saved) : deepClone(DEFAULT_STATE);
+
+    // Atualiza o cache local com a versão mais recente
+    await saveLocalCache();
     return _state;
   }
 
   async function save() {
     if (!_state) throw new Error('Estado não carregado.');
-    await open();
-    const os = _db.transaction(STORE_STATE, 'readwrite').objectStore(STORE_STATE);
-    await reqToPromise(os.put(_state, STATE_KEY));
+    await saveLocalCache();
+    await saveToCloud(_state);
     return true;
   }
 
@@ -239,7 +331,7 @@ const AppDB = (function () {
   return {
     DB_NAME, DB_VERSION, ADDRESS_OFFICIAL, LS_CART, LS_SESSION,
     DEFAULT_STATE,
-    open, load, save, getState, setState, defaults,
+    open, load, save, getState, setState, defaults, uploadImage,
     addOrder, getOrders, deleteOrder, nextOrderNumber,
     lsGet, lsSet, lsDel, storageInfo
   };

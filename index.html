@@ -54,6 +54,12 @@
     "priceRange": "$$"
   }
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://ndsudpcxyrgcxjijbbek.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable__gzFh7AXKYHw4-PYtiq7rA_77x5SJdd';
+  window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
 </head>
 <body>
 
