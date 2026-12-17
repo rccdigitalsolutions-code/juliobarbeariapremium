@@ -167,11 +167,14 @@ Painel → **Backup e Restauração**.
 * Cabeçalho fixo com menu, agendamento, carrinho e WhatsApp (menu hambúrguer no celular).
 * Banner principal editável com slider automático.
 * Seção institucional, serviços, produtos, galeria com Lightbox, avaliações e diferenciais.
+* **Menu superior estático**: o item ativo não acompanha a rolagem — ele só muda quando o
+  usuário clica em um item do menu.
 * **Catálogo de produtos** com filtro por categoria e “Todos”, resumo de no máximo ~150
   caracteres com “...” na página principal e **página individual de cada produto**
   (`produto.html?id=...`) com a descrição completa, descrição longa, preço, estoque,
-  compra pelo carrinho/WhatsApp e produtos relacionados. O produto só aparece na página
-  principal se a opção **“Mostrar na página principal”** estiver marcada no painel.
+  compra pelo carrinho/WhatsApp e produtos relacionados. A seção Produtos da página
+  inicial lista **apenas os produtos marcados como “Destaque na página inicial”** no
+  painel (e que estejam com “Mostrar na página principal” marcado).
 * Chamada para agendamento e seção de contato com mapa apontando para o endereço oficial.
 * **Agendamento pelo WhatsApp** (nome, telefone, serviço, profissional, data, horário,
   observações) — a confirmação ocorre após o retorno da barbearia.
@@ -209,6 +212,8 @@ Painel → **Backup e Restauração**.
 - [x] Página individual de cada produto com descrição completa e descrição longa
 - [x] Resumo de produtos (~150 caracteres + “...”) na página principal
 - [x] Exibição na página principal opcional por produto (“Mostrar na página principal”)
+- [x] Seção Produtos da home exibe apenas os produtos marcados como Destaque
+- [x] Menu superior estático (destaque muda somente ao clicar)
 - [x] Galeria de imagens com Lightbox
 - [x] Upload de imagens e inserção por URL
 - [x] Avaliações de clientes (sem conteúdo fictício)

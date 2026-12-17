@@ -323,11 +323,18 @@ const Site = (function () {
     return (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:!\-–—]+$/, '') + '…';
   }
 
+  /* A seção Produtos da home exibe apenas os produtos marcados como
+     "Destaque na página inicial" no painel (e que não estejam com
+     "Mostrar na página principal" desmarcado). */
+  function homeProducts() {
+    return (state.products || []).filter(p =>
+      p.active !== false && p.featured === true && p.showOnHome !== false);
+  }
+
   function renderProductFilter() {
     const box = document.getElementById('productsFilter');
     const cats = ['Todos'];
-    (state.products || []).forEach(p => {
-      if (p.active === false || p.showOnHome === false) return;
+    homeProducts().forEach(p => {
       const c = p.category || 'Outros';
       if (!cats.includes(c)) cats.push(c);
     });
@@ -346,12 +353,16 @@ const Site = (function () {
     renderProductFilter();
     const grid = document.getElementById('productsGrid');
     const empty = document.getElementById('productsEmpty');
-    let list = (state.products || []).filter(p => p.active !== false && p.showOnHome !== false);
+    let list = homeProducts();
     if (activeCategory !== 'Todos') list = list.filter(p => (p.category || 'Outros') === activeCategory);
-    list = list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    list = list.sort((a, b) => (b.order || 0) - (a.order || 0));
 
     if (!list.length) {
       grid.innerHTML = '';
+      const hasActive = (state.products || []).some(p => p.active !== false);
+      empty.querySelector('p').innerHTML = hasActive
+        ? 'Nenhum produto em destaque no momento.<br><small>Marque os produtos como <strong>“Destaque na página inicial”</strong> no painel administrativo para exibi-los aqui.</small>'
+        : 'Nenhum produto disponível no momento.<br><small>O catálogo está preparado para o cadastro pela administração.</small>';
       empty.hidden = false;
       return;
     }
@@ -602,8 +613,9 @@ const Site = (function () {
     const burger = document.getElementById('hamburgerBtn');
 
     const onScroll = () => {
+      // Menu estático: o destaque não acompanha a rolagem,
+      // ele só muda quando o usuário clica em um item.
       header.classList.toggle('scrolled', window.scrollY > 40);
-      updateActiveNav();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -616,6 +628,8 @@ const Site = (function () {
 
     nav.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => {
+        nav.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        a.classList.add('active');
         nav.classList.remove('open');
         burger.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('no-scroll');
@@ -628,19 +642,6 @@ const Site = (function () {
         burger.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('no-scroll');
       }
-    });
-  }
-
-  function updateActiveNav() {
-    const sections = ['inicio', 'sobre', 'servicos', 'produtos', 'galeria', 'avaliacoes', 'contato'];
-    let current = 'inicio';
-    const pos = window.scrollY + 140;
-    sections.forEach(id => {
-      const el = document.getElementById(id);
-      if (el && el.offsetTop <= pos) current = id;
-    });
-    document.querySelectorAll('.nav-link').forEach(l => {
-      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
     });
   }
 
