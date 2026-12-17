@@ -17,6 +17,7 @@ compatível com qualquer hospedagem estática.
 ├── index.html                 → Site público
 ├── admin.html                 → Painel administrativo (/admin)
 ├── produto.html               → Página individual do produto (descrição completa)
+├── loja.html                  → Catálogo completo com todos os produtos
 ├── README.md
 └── assets/
     ├── css/
@@ -30,6 +31,7 @@ compatível com qualquer hospedagem estática.
     │   ├── backup.js          → Exportar/importar backup .JSON
     │   ├── main.js            → Renderização e interações do site
     │   ├── product.js         → Página do produto (detalhes, compra, relacionados)
+    │   ├── store.js           → Catálogo completo (busca, categorias, carrinho)
     │   └── admin.js           → Lógica do painel administrativo
     └── images/
         ├── logo/              → Logotipos oficiais
@@ -174,7 +176,10 @@ Painel → **Backup e Restauração**.
   (`produto.html?id=...`) com a descrição completa, descrição longa, preço, estoque,
   compra pelo carrinho/WhatsApp e produtos relacionados. A seção Produtos da página
   inicial lista **apenas os produtos marcados como “Destaque na página inicial”** no
-  painel (e que estejam com “Mostrar na página principal” marcado).
+  painel (e que estejam com “Mostrar na página principal” marcado). Os demais produtos
+  (e todos os ativos) ficam disponíveis na **loja completa** (`loja.html`), acessível
+  pelo botão “VER TODOS OS PRODUTOS” da home e pelo rodapé, com filtro por categoria,
+  busca por nome e compra direta.
 * Chamada para agendamento e seção de contato com mapa apontando para o endereço oficial.
 * **Agendamento pelo WhatsApp** (nome, telefone, serviço, profissional, data, horário,
   observações) — a confirmação ocorre após o retorno da barbearia.
@@ -213,6 +218,7 @@ Painel → **Backup e Restauração**.
 - [x] Resumo de produtos (~150 caracteres + “...”) na página principal
 - [x] Exibição na página principal opcional por produto (“Mostrar na página principal”)
 - [x] Seção Produtos da home exibe apenas os produtos marcados como Destaque
+- [x] Loja completa (`loja.html`) com todos os produtos, busca e categorias
 - [x] Menu superior estático (destaque muda somente ao clicar)
 - [x] Galeria de imagens com Lightbox
 - [x] Upload de imagens e inserção por URL

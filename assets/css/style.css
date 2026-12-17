@@ -707,3 +707,36 @@ a.card-media{display:block;color:inherit;text-decoration:none}
 @media (max-width:900px){
   .product-detail{grid-template-columns:1fr}
 }
+
+/* ============================================================
+   LOJA / CATÁLOGO COMPLETO
+   ============================================================ */
+.products-more{display:flex;justify-content:center;margin-top:2.6rem}
+.products-more .btn svg{width:16px;height:16px}
+
+.store-tools{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;margin:-.6rem 0 2.4rem;
+}
+.store-tools .products-filter{margin:0;justify-content:flex-start;flex:1 1 auto}
+.store-search{position:relative;display:block;flex:0 1 300px;margin-left:auto}
+.store-search input{
+  width:100%;padding:.75rem 1rem .75rem 2.7rem;
+  background:var(--preto-2);border:1px solid rgba(112,85,45,.45);
+  border-radius:var(--radius);color:var(--branco);
+  font-family:var(--fonte-texto);font-size:.9rem;outline:none;
+  transition:border-color var(--trans);
+}
+.store-search input::placeholder{color:var(--cinza-2)}
+.store-search input:focus{border-color:var(--dourado)}
+.store-search svg{
+  position:absolute;left:.95rem;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--dourado);pointer-events:none;
+}
+.store-page{padding-top:calc(var(--header-h) + clamp(2rem,5vw,3.5rem))}
+
+@media (max-width:720px){
+  .store-tools{flex-direction:column;align-items:stretch}
+  .store-tools .products-filter{justify-content:center}
+  .store-search{flex:1 1 auto;max-width:none;margin-left:0}
+}
