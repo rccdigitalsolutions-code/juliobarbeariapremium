@@ -708,8 +708,10 @@ const Admin = (function () {
     form.elements.order.value = p ? (p.order || 0) : state.products.length;
     form.elements.available.checked = p ? p.available !== false : true;
     form.elements.featured.checked = p ? !!p.featured : false;
+    form.elements.showOnHome.checked = p ? p.showOnHome !== false : true;
     form.elements.active.checked = p ? p.active !== false : true;
     form.elements.description.value = p ? (p.description || '') : '';
+    form.elements.longDescription.value = p ? (p.longDescription || '') : '';
     setPicker('product', p ? p.image : '');
     openModal('productModal');
   }
@@ -1103,8 +1105,10 @@ const Admin = (function () {
         order: Number(f.elements.order.value) || 0,
         available: f.elements.available.checked,
         featured: f.elements.featured.checked,
+        showOnHome: f.elements.showOnHome.checked,
         active: f.elements.active.checked,
         description: f.elements.description.value.trim(),
+        longDescription: f.elements.longDescription.value.trim(),
         image: getPicker('product')
       };
       if (rec.category && !(state.categories || []).includes(rec.category)) {

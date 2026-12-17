@@ -292,7 +292,9 @@ const Cart = (function () {
     document.getElementById('cartContinueBtn').addEventListener('click', close);
     document.getElementById('cartKeepShopping').addEventListener('click', () => {
       close();
-      document.getElementById('produtos').scrollIntoView({ behavior: 'smooth' });
+      const prod = document.getElementById('produtos');
+      if (prod) prod.scrollIntoView({ behavior: 'smooth' });
+      else window.location.href = 'index.html#produtos';
     });
 
     el.items.addEventListener('click', (e) => {

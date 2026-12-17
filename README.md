@@ -16,18 +16,20 @@ compatível com qualquer hospedagem estática.
 /
 ├── index.html                 → Site público
 ├── admin.html                 → Painel administrativo (/admin)
+├── produto.html               → Página individual do produto (descrição completa)
 ├── README.md
 └── assets/
     ├── css/
-    │   ├── style.css          → Estilos do site público
+    │   ├── style.css          → Estilos do site público e da página do produto
     │   └── admin.css          → Estilos do painel
     ├── js/
-    │   ├── database.js        → Estado padrão + IndexedDB + localStorage
+    │   ├── database.js        → Estado padrão + Supabase + IndexedDB + localStorage
     │   ├── whatsapp.js        → Mensagens e links de WhatsApp
     │   ├── cart.js            → Carrinho e checkout
     │   ├── receipt.js         → Comprovante (visual, PNG, impressão, compartilhamento)
     │   ├── backup.js          → Exportar/importar backup .JSON
     │   ├── main.js            → Renderização e interações do site
+    │   ├── product.js         → Página do produto (detalhes, compra, relacionados)
     │   └── admin.js           → Lógica do painel administrativo
     └── images/
         ├── logo/              → Logotipos oficiais
@@ -124,7 +126,7 @@ As credenciais podem ser alteradas em **Configurações → Credenciais do paine
 | **Banners** | Criar, editar, excluir, reordenar e ativar/desativar banners (título, texto, botões, links, selo, imagem). |
 | **Imagens** | Biblioteca: upload ou URL, legenda, substituição e exclusão. Imagens da biblioteca podem ser usadas em qualquer seção (aba *Biblioteca* nos seletores). |
 | **Serviços** | Cadastro completo (nome, categoria, descrição, preço, preço promocional, duração, ícone, imagem, ordem, status) + profissionais para o agendamento. |
-| **Produtos** | Nome, categoria, descrição, preço, promoção, estoque, disponibilidade, destaque, imagem, ordem e status. |
+| **Produtos** | Nome, categoria, descrição (resumo), **descrição longa (página do produto)**, preço, promoção, estoque, disponibilidade, destaque, **“Mostrar na página principal”**, imagem, ordem e status. |
 | **Galeria** | Fotos do estabelecimento por **upload ou URL**, com legenda, ordem, marcação de “demonstrativa”, edição e exclusão. |
 | **Avaliações** | Cadastro manual de avaliações reais (nome, foto autorizada, nota, comentário, data, exibição). |
 | **Configurações** | Dados da empresa, logo, telefone, WhatsApp, endereço, horários, redes sociais, mapa, nota do Google, PIX, textos do site, diferenciais e credenciais. |
@@ -165,6 +167,11 @@ Painel → **Backup e Restauração**.
 * Cabeçalho fixo com menu, agendamento, carrinho e WhatsApp (menu hambúrguer no celular).
 * Banner principal editável com slider automático.
 * Seção institucional, serviços, produtos, galeria com Lightbox, avaliações e diferenciais.
+* **Catálogo de produtos** com filtro por categoria e “Todos”, resumo de no máximo ~150
+  caracteres com “...” na página principal e **página individual de cada produto**
+  (`produto.html?id=...`) com a descrição completa, descrição longa, preço, estoque,
+  compra pelo carrinho/WhatsApp e produtos relacionados. O produto só aparece na página
+  principal se a opção **“Mostrar na página principal”** estiver marcada no painel.
 * Chamada para agendamento e seção de contato com mapa apontando para o endereço oficial.
 * **Agendamento pelo WhatsApp** (nome, telefone, serviço, profissional, data, horário,
   observações) — a confirmação ocorre após o retorno da barbearia.
@@ -199,6 +206,9 @@ Painel → **Backup e Restauração**.
 - [x] Seção institucional editável
 - [x] Serviços editáveis (preço opcional — nunca inventado)
 - [x] Produtos editáveis (catálogo vazio por padrão)
+- [x] Página individual de cada produto com descrição completa e descrição longa
+- [x] Resumo de produtos (~150 caracteres + “...”) na página principal
+- [x] Exibição na página principal opcional por produto (“Mostrar na página principal”)
 - [x] Galeria de imagens com Lightbox
 - [x] Upload de imagens e inserção por URL
 - [x] Avaliações de clientes (sem conteúdo fictício)

@@ -428,8 +428,10 @@
         <label class="field"><span>Ordem</span><input type="number" name="order" value="0"></label>
         <label class="check-row"><input type="checkbox" name="available" checked> Disponível para venda</label>
         <label class="check-row"><input type="checkbox" name="featured"> Destaque na página inicial</label>
+        <label class="check-row"><input type="checkbox" name="showOnHome" checked> Mostrar na página principal</label>
         <label class="check-row"><input type="checkbox" name="active" checked> Produto ativo</label>
-        <label class="field field-full"><span>Descrição</span><textarea name="description" rows="3"></textarea></label>
+        <label class="field field-full"><span>Descrição (resumo exibido na página principal — máximo ~150 caracteres)</span><textarea name="description" rows="3"></textarea></label>
+        <label class="field field-full"><span>Descrição longa (exibida na página do produto)</span><textarea name="longDescription" rows="5" placeholder="Texto completo do produto: composição, modo de uso, benefícios, diferenciais..."></textarea></label>
       </div>
       <div class="field"><span>Imagem do produto</span></div>
       <div class="image-picker" data-picker="product"></div>

@@ -314,11 +314,20 @@ const Site = (function () {
   }
 
   /* ================= PRODUTOS ================= */
+  /* Resumo curto para o cartão da página principal */
+  function excerpt(text, max) {
+    const s = String(text || '').replace(/\s+/g, ' ').trim();
+    if (s.length <= max) return s;
+    const cut = s.slice(0, max);
+    const lastSpace = cut.lastIndexOf(' ');
+    return (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:!\-–—]+$/, '') + '…';
+  }
+
   function renderProductFilter() {
     const box = document.getElementById('productsFilter');
     const cats = ['Todos'];
     (state.products || []).forEach(p => {
-      if (p.active === false) return;
+      if (p.active === false || p.showOnHome === false) return;
       const c = p.category || 'Outros';
       if (!cats.includes(c)) cats.push(c);
     });
@@ -337,7 +346,7 @@ const Site = (function () {
     renderProductFilter();
     const grid = document.getElementById('productsGrid');
     const empty = document.getElementById('productsEmpty');
-    let list = (state.products || []).filter(p => p.active !== false);
+    let list = (state.products || []).filter(p => p.active !== false && p.showOnHome !== false);
     if (activeCategory !== 'Todos') list = list.filter(p => (p.category || 'Outros') === activeCategory);
     list = list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 
@@ -361,17 +370,19 @@ const Site = (function () {
       }
       const unavailable = (stock !== null && stock <= 0) || p.available === false;
 
+      const href = 'produto.html?id=' + encodeURIComponent(p.id);
+
       return `
       <article class="card reveal">
-        <div class="card-media">
+        <a class="card-media" href="${href}" aria-label="Ver detalhes de ${escapeHtml(p.name)}">
           ${p.image
             ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">`
             : `<div class="card-icon"><svg><use href="#i-sparkle"></use></svg></div>`}
           ${p.featured ? `<span class="card-tag">Destaque</span>` : (p.category ? `<span class="card-tag">${escapeHtml(p.category)}</span>` : '')}
-        </div>
+        </a>
         <div class="card-body">
-          <h3>${escapeHtml(p.name)}</h3>
-          <p class="card-desc">${escapeHtml(p.description || '')}</p>
+          <h3><a href="${href}">${escapeHtml(p.name)}</a></h3>
+          <p class="card-desc">${escapeHtml(excerpt(p.description, 150))}</p>
           ${stockHtml}
           <div class="card-meta">
             <div>
@@ -383,6 +394,7 @@ const Site = (function () {
             <button type="button" class="btn btn-gold" data-add-cart="${escapeHtml(p.id)}" ${unavailable ? 'disabled' : ''}>
               <svg class="btn-ico"><use href="#i-cart"></use></svg> ${unavailable ? 'INDISPONÍVEL' : 'ADICIONAR AO CARRINHO'}
             </button>
+            <a class="card-link" href="${href}">VER DETALHES <svg><use href="#i-right"></use></svg></a>
           </div>
         </div>
       </article>`;
